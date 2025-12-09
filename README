@@ -1,0 +1,62 @@
+# Final project! Automatic Transit Schedule Builder
+
+
+
+# Page
+# 1
+# of 2
+# Problem:
+# I often have trouble balancing a tight schedule and uncertain commute times, causing me
+# to arrive late to some appointments. I use google calendar to visualize my schedule and
+# remind myself of what commitments I have but struggle knowing when I have to leave to
+# get to each location. I use google maps, continuously researching routes, checking locations,
+# and doing math to make sure I arrive on time.
+# To help ease this burden, I want to incorporate transit information onto the calendar so that
+# users can visualize at a glance when and where they should be to arrive on time.
+# Proposed Project:
+# I would like to write a program that customizes my google calendar to create a “transit”
+# event for each event I have created in a day. It would start at the time I need to leave my
+# starting location to arrive at the destination (of the original event), to help visualize a more
+# accurate schedule.
+# Example output:
+# I will use the Google Calendar API https://developers.google.com/workspace/calendar/api/guides/overview to
+# authenticate access to my personal calendar. I will then create a dictionary with
+# information about all of my events within the next day. I will then iterate through the
+# dictionary and retrieve the time and location of each event. I can then use this information
+# with a default starting location to retrieve route data between the two locations with an
+# “arrive by” time from the Google Maps API https://mapsplatform.google.com/lp/maps-apis/ . I’ll then read
+# the data to find a departure and arrival time. I will then use that data to create a new google
+# calendar event using the API.
+# Stretch goals:
+# Because I want to be able to input an “arrive by”
+# -[increase detail] - I would also like to add detail to the “transit” events. At a lower level, if
+# the route includes a bus, adding a summary of which bus line and when its arrival is in the
+# summary of the event would be nice. On top of that, if a route has multiple steps such as
+# walking, then bus, then walking, either separating those steps as different events or
+# detailing that in the summary would make the program more helpful.
+# [flexible location] - Currently, this program loses the most functionality due to no flexibility
+# with the starting location. I am starting with a default starting location assuming a “home”
+# but ideally I would be able to retrieve my current location when running the app and
+# calculate the transit based off of that. However this is tricky as it requires user permission
+# and a separate GeoLocating API (I believe). If able, however, I would like to incorporate it to
+# greatly improve functionality.
+# [link to route] - Although this program would help with managing time, a user would
+# probably still have to open google maps to get directions to the destination. If I was able to
+# add a link to the transit event to automatically take a user to google maps with the specific
+# route, that would be very helpful.
+# Development Plan
+# Week 1:
+# 1. Write a program that accesses my Google Calendar account using the Google
+# Calendar API
+# 2. Review the data and scope down so I am only retrieving information about one days
+# events
+# 3. Practice code to ensure I can create new events in my calendar from backend
+# Week 2:
+# 1. Add on to my program and practice retrieving data from the Google Maps API
+# 2. Practice retrieving route data and review to make sure I can get time location
+# 3. Combine the data collection from both API’s to make my program idea
+# Week 3:
+# 1. Iterate on program to debug and ensure it runs correctly
+# 2. Choose a stretch goal to implement, if possible
+# 3. Record final video
+# It would be awesome if this actually works and I can use it to help manage my time.
