@@ -1,5 +1,4 @@
 import requests
-import json
 import keys
 from datetime import datetime, timezone, timedelta
 
@@ -48,7 +47,15 @@ def get_events(days, service):
 
 
 def compute_transit(events, origin, service):
+    processed_events = []
+
     for event in events:
+        # if event["id"] in processed_events:
+        #     continue
+        # processed_events.append(event["id"])
+        summary = event["summary"]
+        if "transit" in summary.lower():
+            service.events().delete(calendarId="primary", eventId=event["id"]).execute()
         original_start = event["start"].get("dateTime")
         if not original_start:
             continue
@@ -57,9 +64,6 @@ def compute_transit(events, origin, service):
             continue
         duration = compute_route_time(origin, destination, original_start)
 
-        summary = event["summary"]
-        if "transit" in summary.lower():
-            continue
         original_dt = datetime.fromisoformat(original_start)
         new_dt = original_dt - timedelta(seconds=duration)
         new_start = new_dt.isoformat()
@@ -77,7 +81,7 @@ def compute_transit(events, origin, service):
             },
             'colorId': 5,
         }
-        event = service.events().insert(calendarId='primary', body=event).execute()
+        transit_event = service.events().insert(calendarId='primary', body=event).execute()
 
 
 

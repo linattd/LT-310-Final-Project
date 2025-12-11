@@ -1,5 +1,5 @@
 
-from flask import Flask, redirect, url_for, session, request
+from flask import Flask, redirect, url_for, session, request, render_template
 from google_auth_oauthlib.flow import Flow
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
@@ -17,8 +17,14 @@ CLIENT_SECRETS_FILE = "credentials.json"
 @app.route("/")
 def index():
     #print(url_for("oauth2callback", _external=True))
-    return '<h1>Google Calendar Demo</h1><a href="/login">Login with Google</a>'
+    return render_template("specifications.html")
 
+@app.route("/specifications", methods=["POST"])
+def specifications():
+    session["origin"]=request.form["user_origin"]
+    session["days"]=request.form["user_days"]
+
+    return redirect(url_for("login"))
 
 @app.route("/login")
 def login():
@@ -65,19 +71,26 @@ def oauth2callback():
     return redirect(url_for("events"))
 
 
-@app.route("/events")
+@app.route("/events", methods=["GET", "POST"])
 def events():
-    origin = "4504 16th Ave NE, Seattle, WA 98105"
+    # if request.method == "GET":
+    #     return "Wrong HTTP method", 400
     if "credentials" not in session:
         return redirect(url_for("login"))
 
     creds = Credentials(**session["credentials"])
     service = build("calendar", "v3", credentials=creds)
-    events_result = functions.get_events(5, service)
+
+    days = int(session.get("days"))
+    origin = session.get("origin")
+
+    events_result = functions.get_events(days, service)
+    calendar_id = (service.calendarList().get(calendarId="primary").execute())["id"]
+    calendar_link = f"https://calendar.google.com/calendar/u/0/r?cid={calendar_id}"
+    print(calendar_link)
     functions.compute_transit(events_result, origin, service)
 
-    output = "<h2>Your Next 10 Events</h2>"
-    return output
+    return render_template("end.html", calendar=calendar_link)
     # now = datetime.now(tz=timezone.utc).isoformat()
     # events_result = service.events().list(
     #     calendarId="primary",

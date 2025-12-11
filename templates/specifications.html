@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex flex-column justify-content-center align-items-center vh-100">
+    <h4>Welcome to Transit Schedule Builder!</h4>
+    <form action="/specifications" method="post">
+    <div class="mb-3">
+        <label for="days" class="form-label">Enter the number of upcoming days you would like to schedule transit for</label>
+        <input type="number" class="form-control" id="days" name="user_days" value="5">
+    </div>
+        <div class="mb-3">
+        <label  for="origin" class="form-label">Enter origin address </label>
+        <input type="text" class="form-control" id="origin" name="user_origin" value="4504 16th Ave NE, Seattle, WA 98105">
+    </div>
+    <div class="mb-3 text-center">
+        <input type="submit" class = "btn btn-primary" value="Log In with Google">
+    </div>
+</form>
+</div>
+{% endblock %}
